@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Avaliação Integral</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f3f4f6;
+            color: #111827;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .hero-left {
+            background: #111827;
+            color: #fff;
+            border-radius: 24px;
+            padding: 24px;
+        }
+
+        .hero-right,
+        .card {
+            background: #fff;
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .badges {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .badge {
+            background: rgba(255, 255, 255, 0.12);
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+        }
+
+        h1 {
+            font-size: 40px;
+            margin: 0 0 10px;
+        }
+
+        .subtitle {
+            color: #d1d5db;
+            line-height: 1.5;
+            max-width: 800px;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .stat-box {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 18px;
+            padding: 16px;
+        }
+
+        .stat-title {
+            font-size: 13px;
+            color: #d1d5db;
+            margin-bottom: 8px;
+        }
+
+        .stat-number {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .stat-text {
+            font-size: 13px;
+            color: #d1d5db;
+            margin-top: 6px;
+        }
+
+        .card-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+
+        .card-subtitle {
+            color: #6b7280;
+            line-height: 1.5;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin: 16px 0 8px;
+            font-size: 14px;
+        }
+
+        .progress-outer {
+            width: 100%;
+            height: 12px;
+            background: #e5e7eb;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-inner {
+            height: 100%;
+            background: #111827;
+            width: 0%;
+        }
+
+        .quick-box,
+        .info-box,
+        .quick-read-box,
+        .action-box {
+            background: #f9fafb;
+            border-radius: 16px;
+            padding: 14px;
+            color: #4b5563;
+            line-height: 1.6;
+            border: 1px solid #e5e7eb;
+        }
+
+        .diagnosis-box {
+            background: #111827;
+            color: #fff;
+            border-radius: 16px;
+            padding: 14px;
+            margin-top: 14px;
+            line-height: 1.6;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+        }
+
+        button {
+            cursor: pointer;
+            border-radius: 14px;
+            padding: 12px 18px;
+            font-weight: bold;
+            border: none;
+        }
+
+        .primary-btn {
+            background: #111827;
+            color: #fff;
+        }
+
+        .secondary-btn {
+            background: #fff;
+            color: #111827;
+            border: 1px solid #d1d5db;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            background: #e5e7eb;
+            color: #111827;
+        }
+
+        .tab-btn.active {
+            background: #111827;
+            color: #fff;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+
+        .input-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid #d1d5db;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .area-box {
+            background: #f9fafb;
+            border-radius: 20px;
+            padding: 16px;
+            margin-bottom: 20px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .area-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .area-title {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .area-subtitle {
+            font-size: 13px;
+            color: #6b7280;
+            margin-top: 4px;
+        }
+
+        .area-score {
+            background: #111827;
+            color: #fff;
+            border-radius: 999px;
+            padding: 8px 14px;
+            font-weight: bold;
+            min-width: 46px;
+            text-align: center;
+        }
+
+        .question-box {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
+            padding: 14px;
+            margin-bottom: 12px;
+        }
+
+        .question-title {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .scale-grid {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            gap: 8px;
+        }
+
+        .scale-btn {
+            padding: 10px 0;
+            border-radius: 10px;
+            border: 1px solid #d1d5db;
+            background: #f9fafb;
+            color: #111827;
+        }
+
+        .scale-btn.active {
+            background: #111827;
+            color: #fff;
+            border-color: #111827;
+        }
+
+        .sticky-card {
+            position: sticky;
+            top: 20px;
+        }
+
+        .summary-item {
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
+            padding: 12px;
+            background: #f9fafb;
+            margin-bottom: 10px;
+        }
+
+        .summary-top {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .mini-bar-outer {
+            width: 100%;
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .mini-bar-inner {
+            height: 100%;
+            background: #111827;
+            width: 0;
+        }
+
+        .summary-tag {
+            margin-top: 6px;
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        .result-grid-top {
+            display: grid;
+            grid-template-columns: 2fr 2fr 1.2fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .span-2 {
+            grid-column: span 2;
+        }
+
+        .result-grid-middle {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .action-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-top: 20px;
+        }
+
+        .center-empty {
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        @media (max-width: 1100px) {
+
+            .hero,
+            .form-grid,
+            .result-grid-top,
+            .result-grid-middle {
+                grid-template-columns: 1fr;
+            }
+
+            .span-2 {
+                grid-column: auto;
+            }
+
+            .hero-stats,
+            .action-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 700px) {
+            h1 {
+                font-size: 32px;
+            }
+
+            .input-grid,
+            .hero-stats,
+            .action-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .scale-grid {
+                grid-template-columns: repeat(5, 1fr);
+            }
+
+            .container {
+                padding: 12px;
+            }
+
+            .hero-left,
+            .hero-right,
+            .card {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="hero">
+            <div class="hero-left">
+                <div class="badges">
+                    <span class="badge">Sistema próprio</span>
+                    <span class="badge">Nível top</span>
+                </div>
+                <h1>Avaliação Integral</h1>
+                <p class="subtitle">Um sistema com Roda da Vida, teste de aptidão e perfil de personalidade com
+                    resultado visual imediato.</p>
+                <div class="hero-stats">
+                    <div class="stat-box">
+                        <div class="stat-title">Roda da Vida</div>
+                        <div class="stat-number">12 áreas</div>
+                        <div class="stat-text">Equilíbrio pessoal e relacional</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-title">Aptidão</div>
+                        <div class="stat-number">6 eixos</div>
+                        <div class="stat-text">Talentos e inclinações práticas</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-title">Personalidade</div>
+                        <div class="stat-number">4 fatores</div>
+                        <div class="stat-text">Leitura comportamental</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-right">
+                <div class="card-title">Painel rápido</div>
+                <div class="card-subtitle">Progresso geral do preenchimento</div>
+                <div class="progress-label">
+                    <span>Respondido</span>
+                    <strong id="answeredLabel">0/0</strong>
+                </div>
+                <div class="progress-outer">
+                    <div class="progress-inner" id="progressBar"></div>
+                </div>
+                <div class="quick-box" style="margin-top:16px;">1 a 3 = baixo, 4 a 5 = atenção, 6 a 7 = bom, 8 a 10 =
+                    forte.</div>
+                <div class="buttons">
+                    <button class="primary-btn" id="viewResultBtn">Ver meu resultado</button>
+                    <button class="secondary-btn" id="exportBtn">Exportar</button>
+                    <button class="secondary-btn" id="resetBtn">Reiniciar</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="formulario">Formulário</button>
+            <button class="tab-btn" data-tab="resultado">Resultado</button>
+        </div>
+
+        <section class="section active" id="section-formulario">
+            <div class="form-grid">
+                <div>
+                    <div class="card">
+                        <div class="card-title">Dados iniciais</div>
+                        <div class="card-subtitle">Identificação básica do respondente</div>
+                        <div class="input-grid" style="margin-top:16px;">
+                            <div>
+                                <label for="name">Nome</label>
+                                <input id="name" placeholder="Nome completo">
+                            </div>
+                            <div>
+                                <label for="email">Email</label>
+                                <input id="email" placeholder="email@exemplo.com">
+                            </div>
+                            <div style="grid-column:1 / -1;">
+                                <label for="notes">Observações</label>
+                                <textarea id="notes" placeholder="Observações livres"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">Roda da Vida</div>
+                        <div class="card-subtitle">Avalie cada afirmação de 1 a 10</div>
+                        <div id="wheelQuestions" style="margin-top:20px;"></div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">Teste de Aptidão</div>
+                        <div class="card-subtitle">Mapeie suas inclinações práticas</div>
+                        <div id="aptitudeQuestions" style="margin-top:20px;"></div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">Teste de Personalidade</div>
+                        <div class="card-subtitle">Leitura comportamental</div>
+                        <div id="personalityQuestions" style="margin-top:20px;"></div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="card sticky-card">
+                        <div class="card-title">Resumo instantâneo</div>
+                        <div class="card-subtitle">O sistema calcula conforme você responde</div>
+                        <div style="width:100%; height:360px; margin-top:20px;"><canvas id="wheelMiniChart"></canvas>
+                        </div>
+                        <div id="summaryList"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="section-resultado"></section>
+    </div>
+
+    <script>
+        const wheelAreas = [
+            { key: 'espiritualidade', label: 'Espiritualidade', questions: ['Tenho uma rotina consistente de oração.', 'Leio a Bíblia regularmente com entendimento.', 'Minha fé influencia minhas decisões diárias.', 'Tenho intimidade real com Deus.', 'Tenho prazer em estar na presença de Deus.'] },
+            { key: 'saudeFisica', label: 'Saúde Física', questions: ['Cuido bem da minha alimentação.', 'Pratico exercícios regularmente.', 'Tenho energia no dia a dia.', 'Durmo bem o suficiente.', 'Estou satisfeito com minha condição física atual.'] },
+            { key: 'saudeEmocional', label: 'Saúde Emocional', questions: ['Lido bem com pressão e estresse.', 'Tenho controle emocional.', 'Me sinto em paz na maior parte do tempo.', 'Enfrento meus conflitos internos.', 'Lido bem com frustrações.'] },
+            { key: 'desenvolvimento', label: 'Desenvolvimento Pessoal', questions: ['Estou aprendendo coisas novas.', 'Invisto em crescimento pessoal.', 'Leio ou estudo com frequência.', 'Aceito correções e feedbacks.', 'Tenho disciplina para evoluir.'] },
+            { key: 'familia', label: 'Família', questions: ['Dedico tempo de qualidade à família.', 'Tenho bom relacionamento familiar.', 'Resolvo conflitos familiares com maturidade.', 'Sou presente emocionalmente.', 'Existe diálogo saudável em casa.'] },
+            { key: 'conjugal', label: 'Relacionamento Conjugal', questions: ['Existe diálogo saudável no relacionamento.', 'Demonstro amor com frequência.', 'Resolvemos conflitos com maturidade.', 'Há parceria e apoio mútuo.', 'Investimos tempo de qualidade juntos.'] },
+            { key: 'social', label: 'Vida Social', questions: ['Tenho amizades saudáveis.', 'Me relaciono bem com as pessoas.', 'Participo de momentos sociais.', 'Tenho pessoas com quem posso contar.', 'Me comunico bem em grupo.'] },
+            { key: 'carreira', label: 'Carreira / Ministério', questions: ['Estou satisfeito com minha atuação atual.', 'Sinto que cumpro meu chamado ou propósito de trabalho.', 'Tenho clareza dos meus objetivos nesta área.', 'Meu trabalho gera impacto positivo.', 'Sinto alegria no que faço.'] },
+            { key: 'financas', label: 'Finanças', questions: ['Tenho controle financeiro.', 'Consigo poupar dinheiro.', 'Estou satisfeito com minha renda atual.', 'Tenho dívidas sob controle.', 'Planejo meu futuro financeiro.'] },
+            { key: 'negocios', label: 'Negócios / Projetos', questions: ['Meus projetos estão avançando.', 'Tenho clareza das metas dos meus projetos.', 'Sou organizado na gestão.', 'Estou gerando resultado ou lucro.', 'Tenho visão de crescimento.'] },
+            { key: 'lazer', label: 'Lazer / Descanso', questions: ['Tenho momentos regulares de descanso.', 'Consigo desligar do trabalho.', 'Faço atividades que me dão prazer.', 'Tenho equilíbrio entre trabalho e descanso.', 'Me sinto renovado após descansar.'] },
+            { key: 'proposito', label: 'Propósito / Missão', questions: ['Tenho clareza do meu propósito de vida.', 'Minhas ações estão alinhadas com esse propósito.', 'Sinto que minha vida tem significado.', 'Tenho visão de futuro.', 'Sinto realização com a direção da minha vida.'] }
+        ];
+
+        const aptitudeAreas = [
+            { key: 'lideranca', label: 'Liderança', questions: ['Gosto de assumir responsabilidade quando necessário.', 'Consigo tomar decisões mesmo sob pressão.', 'Tenho facilidade para orientar pessoas.', 'Percebo caminhos práticos para resolver problemas.'] },
+            { key: 'analitico', label: 'Analítico', questions: ['Gosto de analisar dados antes de decidir.', 'Tenho prazer em organizar informações.', 'Percebo padrões e detalhes com facilidade.', 'Prefiro soluções baseadas em lógica e método.'] },
+            { key: 'criativo', label: 'Criatividade', questions: ['Tenho facilidade para gerar ideias novas.', 'Gosto de imaginar possibilidades diferentes.', 'Sinto prazer em criar algo do zero.', 'Consigo enxergar soluções fora do padrão.'] },
+            { key: 'relacional', label: 'Relacionamento', questions: ['Tenho facilidade para escutar pessoas.', 'Costumo perceber o clima emocional do ambiente.', 'Consigo criar conexão com diferentes perfis.', 'Gosto de servir e apoiar pessoas.'] },
+            { key: 'executivo', label: 'Execução', questions: ['Tenho disciplina para concluir tarefas.', 'Gosto de transformar planos em ação.', 'Consigo manter constância em rotinas.', 'Normalmente entrego o que me comprometo a fazer.'] },
+            { key: 'empreendedor', label: 'Empreendedorismo', questions: ['Vejo oportunidades onde outras pessoas veem apenas problemas.', 'Tenho disposição para assumir riscos calculados.', 'Penso com frequência em novos projetos e fontes de renda.', 'Sinto motivação em construir algo próprio.'] }
+        ];
+
+        const personalityAreas = [
+            { key: 'dominancia', label: 'Dominância', description: 'Direção, decisão, firmeza e velocidade.', questions: ['Gosto de assumir a frente das situações.', 'Sou direto ao expressar o que penso.', 'Prefiro rapidez a longas análises.', 'Sinto-me confortável enfrentando desafios difíceis.'] },
+            { key: 'influencia', label: 'Influência', description: 'Comunicação, entusiasmo e persuasão.', questions: ['Tenho facilidade para animar ambientes.', 'Gosto de conhecer e conversar com pessoas novas.', 'Convenço pessoas com naturalidade.', 'Expresso emoções de forma aberta.'] },
+            { key: 'estabilidade', label: 'Estabilidade', description: 'Paciência, constância, apoio e cooperação.', questions: ['Tenho paciência com o ritmo das pessoas.', 'Valorizo harmonia e segurança.', 'Sou constante e confiável em rotinas.', 'Gosto de ajudar sem precisar aparecer.'] },
+            { key: 'conformidade', label: 'Conformidade', description: 'Qualidade, precisão, cautela e padrão.', questions: ['Presto atenção a detalhes.', 'Gosto de seguir critérios claros.', 'Busco fazer as coisas com qualidade.', 'Antes de agir, prefiro avaliar riscos e erros possíveis.'] }
+        ];
+
+        const scale = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+        const state = {
+            profile: { name: '', email: '', notes: '' },
+            wheelAnswers: {},
+            aptitudeAnswers: {},
+            personalityAnswers: {},
+            finished: false,
+        };
+
+        let wheelMiniChart = null;
+        let wheelResultChart = null;
+        let aptitudeResultChart = null;
+        let personalityResultChart = null;
+
+        function average(values) {
+            const valid = values.filter(v => typeof v === 'number');
+            if (!valid.length) return 0;
+            return Number((valid.reduce((a, b) => a + b, 0) / valid.length).toFixed(1));
+        }
+
+        function getTopTwo(entries) {
+            return [...entries].sort((a, b) => b.score - a.score).slice(0, 2);
+        }
+
+        function getBottomTwo(entries) {
+            return [...entries].sort((a, b) => a.score - b.score).slice(0, 2);
+        }
+
+        function classifyWheel(score) {
+            if (score >= 8) return 'Forte';
+            if (score >= 6) return 'Bom';
+            if (score >= 4) return 'Atenção';
+            return 'Crítico';
+        }
+
+        function buildAdvice(lowest, highest) {
+            const suggestions = [];
+            if (lowest.some(x => x.label.includes('Finanças'))) suggestions.push('Monte um plano financeiro mensal com meta de reserva, controle de gastos e aumento de receita.');
+            if (lowest.some(x => x.label.includes('Lazer'))) suggestions.push('Agende descanso real na semana e trate isso como compromisso importante.');
+            if (lowest.some(x => x.label.includes('Saúde Física'))) suggestions.push('Comece com uma rotina simples: água, sono melhor, caminhada e alimentação mais consistente.');
+            if (lowest.some(x => x.label.includes('Saúde Emocional'))) suggestions.push('Inclua pausas, reflexão, apoio e revisão das principais pressões emocionais.');
+            if (lowest.some(x => x.label.includes('Família') || x.label.includes('Relacionamento Conjugal'))) suggestions.push('Crie momentos semanais de conversa e presença intencional com quem é importante para você.');
+            if (lowest.some(x => x.label.includes('Propósito'))) suggestions.push('Reescreva sua visão de vida em uma frase simples e alinhe metas mensais a ela.');
+            if (highest.some(x => x.label.includes('Espiritualidade'))) suggestions.push('Use sua força espiritual como base para fortalecer as áreas mais fracas.');
+            if (!suggestions.length) suggestions.push('Escolha duas áreas para fortalecer nos próximos 30 dias com metas objetivas.');
+            return suggestions.slice(0, 4);
+        }
+
+        function getWheelData() {
+            return wheelAreas.map(area => ({
+                label: area.label,
+                score: average(area.questions.map((_, idx) => state.wheelAnswers[`${area.key}-${idx}`]))
+            }));
+        }
+
+        function getAptitudeData() {
+            return aptitudeAreas.map(area => ({
+                label: area.label,
+                score: average(area.questions.map((_, idx) => state.aptitudeAnswers[`${area.key}-${idx}`]))
+            }));
+        }
+
+        function getPersonalityData() {
+            return personalityAreas.map(area => ({
+                label: area.label,
+                description: area.description,
+                score: average(area.questions.map((_, idx) => state.personalityAnswers[`${area.key}-${idx}`]))
+            }));
+        }
+
+        function totalQuestions() {
+            return wheelAreas.reduce((s, a) => s + a.questions.length, 0) + aptitudeAreas.reduce((s, a) => s + a.questions.length, 0) + personalityAreas.reduce((s, a) => s + a.questions.length, 0);
+        }
+
+        function answeredCount() {
+            const all = { ...state.wheelAnswers, ...state.aptitudeAnswers, ...state.personalityAnswers };
+            return Object.values(all).filter(v => typeof v === 'number').length;
+        }
+
+        function saveState() {
+            localStorage.setItem('avaliacao-integral-html-v1', JSON.stringify(state));
+        }
+
+        function loadState() {
+            const raw = localStorage.getItem('avaliacao-integral-html-v1');
+            if (!raw) return;
+            try {
+                const parsed = JSON.parse(raw);
+                state.profile = parsed.profile || state.profile;
+                state.wheelAnswers = parsed.wheelAnswers || {};
+                state.aptitudeAnswers = parsed.aptitudeAnswers || {};
+                state.personalityAnswers = parsed.personalityAnswers || {};
+                state.finished = Boolean(parsed.finished);
+            } catch (e) { }
+        }
+
+        function createScaleButtons(group, areaKey, idx, answerStore) {
+            const wrap = document.createElement('div');
+            wrap.className = 'scale-grid';
+            scale.forEach(n => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'scale-btn';
+                btn.textContent = n;
+                const answerKey = `${areaKey}-${idx}`;
+                if (answerStore[answerKey] === n) btn.classList.add('active');
+                btn.addEventListener('click', () => {
+                    answerStore[answerKey] = n;
+                    saveState();
+                    renderAll();
+                });
+                wrap.appendChild(btn);
+            });
+            return wrap;
+        }
+
+        function renderQuestionSection(containerId, areas, answerStore, withDescription = false) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+            const currentData = areas === wheelAreas ? getWheelData() : areas === aptitudeAreas ? getAptitudeData() : getPersonalityData();
+
+            areas.forEach(area => {
+                const box = document.createElement('div');
+                box.className = 'area-box';
+
+                const header = document.createElement('div');
+                header.className = 'area-header';
+
+                const left = document.createElement('div');
+                const title = document.createElement('div');
+                title.className = 'area-title';
+                title.textContent = area.label;
+                left.appendChild(title);
+
+                const subtitle = document.createElement('div');
+                subtitle.className = 'area-subtitle';
+                subtitle.textContent = withDescription ? area.description : 'Pontue pensando na sua realidade atual';
+                left.appendChild(subtitle);
+
+                const score = document.createElement('div');
+                score.className = 'area-score';
+                score.textContent = currentData.find(x => x.label === area.label)?.score || 0;
+
+                header.appendChild(left);
+                header.appendChild(score);
+                box.appendChild(header);
+
+                area.questions.forEach((question, idx) => {
+                    const qBox = document.createElement('div');
+                    qBox.className = 'question-box';
+
+                    const qTitle = document.createElement('div');
+                    qTitle.className = 'question-title';
+                    qTitle.textContent = `${idx + 1}. ${question}`;
+                    qBox.appendChild(qTitle);
+                    qBox.appendChild(createScaleButtons(containerId, area.key, idx, answerStore));
+                    box.appendChild(qBox);
+                });
+
+                container.appendChild(box);
+            });
+        }
+
+        function renderProgress() {
+            const total = totalQuestions();
+            const answered = answeredCount();
+            const percent = Math.round((answered / total) * 100);
+            document.getElementById('answeredLabel').textContent = `${answered}/${total}`;
+            document.getElementById('progressBar').style.width = `${percent}%`;
+        }
+
+        function buildRadarChart(canvasId, labels, values, existingChartRefName) {
+            if (window[existingChartRefName]) window[existingChartRefName].destroy();
+            const ctx = document.getElementById(canvasId).getContext('2d');
+            window[existingChartRefName] = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels,
+                    datasets: [{
+                        label: 'Pontuação',
+                        data: values,
+                        borderColor: '#111827',
+                        backgroundColor: 'rgba(17,24,39,0.25)',
+                        pointBackgroundColor: '#111827',
+                        pointBorderColor: '#111827'
+                    }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            min: 0,
+                            max: 10,
+                            ticks: { stepSize: 2, backdropColor: 'transparent' },
+                            pointLabels: { font: { size: 11 } }
+                        }
+                    },
+                    plugins: { legend: { display: false } }
+                }
+            });
+        }
+
+        function buildBarChart(canvasId, labels, values, existingChartRefName) {
+            if (window[existingChartRefName]) window[existingChartRefName].destroy();
+            const ctx = document.getElementById(canvasId).getContext('2d');
+            window[existingChartRefName] = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels,
+                    datasets: [{
+                        data: values,
+                        backgroundColor: '#111827',
+                        borderRadius: 8
+                    }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: { min: 0, max: 10, ticks: { stepSize: 2 } }
+                    },
+                    plugins: { legend: { display: false } }
+                }
+            });
+        }
+
+        function renderSummaryList() {
+            const list = document.getElementById('summaryList');
+            list.innerHTML = '';
+            getWheelData().forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'summary-item';
+                div.innerHTML = `
+          <div class="summary-top"><span>${item.label}</span><strong>${item.score}</strong></div>
+          <div class="mini-bar-outer"><div class="mini-bar-inner" style="width:${item.score * 10}%"></div></div>
+          <div class="summary-tag">${classifyWheel(item.score)}</div>
+        `;
+                list.appendChild(div);
+            });
+        }
+
+        function renderMiniChart() {
+            const data = getWheelData();
+            buildRadarChart('wheelMiniChart', data.map(x => x.label), data.map(x => x.score), 'wheelMiniChartInstance');
+        }
+
+        function renderResultSection() {
+            const container = document.getElementById('section-resultado');
+            const wheelData = getWheelData();
+            const aptitudeData = getAptitudeData();
+            const personalityData = getPersonalityData();
+            const strengths = getTopTwo(wheelData);
+            const needs = getBottomTwo(wheelData);
+            const aptitudeTop = getTopTwo(aptitudeData);
+            const personalityTop = getTopTwo(personalityData);
+            const advice = buildAdvice(needs, strengths);
+            const aptitudeSummary = aptitudeTop.map(x => x.label).join(' + ');
+            const majorPersonality = personalityTop[0]?.label || 'Perfil';
+            const secondaryPersonality = personalityTop[1]?.label || 'apoio';
+            const personalitySummary = `${majorPersonality} com traços de ${secondaryPersonality}`;
+
+            if (!(state.finished || answeredCount() > 0)) {
+                container.innerHTML = `
+          <div class="card">
+            <div class="center-empty">
+              <div class="card-title">Ainda não há resultado suficiente</div>
+              <div class="card-subtitle">Preencha o formulário para visualizar a roda, o perfil de aptidão e o teste de personalidade.</div>
+            </div>
+          </div>
+        `;
+                return;
+            }
+
+            container.innerHTML = `
+        <div class="result-grid-top">
+          <div class="card span-2">
+            <div class="card-title">Roda da Vida</div>
+            <div class="card-subtitle">Visual geral de equilíbrio nas 12 áreas</div>
+            <div style="width:100%; height:460px; margin-top:20px;"><canvas id="wheelResultChart"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="card-title">Leitura rápida</div>
+            <div class="card-subtitle">Resumo interpretativo</div>
+            <div class="quick-read-box" style="margin-top:14px;">
+              <div style="font-weight:bold; margin-bottom:8px;">Pontos fortes</div>
+              ${strengths.map(x => `<div>• ${x.label}: ${x.score}</div>`).join('')}
+            </div>
+            <div class="quick-read-box" style="margin-top:14px;">
+              <div style="font-weight:bold; margin-bottom:8px;">Pontos de atenção</div>
+              ${needs.map(x => `<div>• ${x.label}: ${x.score}</div>`).join('')}
+            </div>
+            <div class="diagnosis-box">
+              <div style="font-weight:bold; margin-bottom:8px;">Diagnóstico resumido</div>
+              <div>${state.profile.name || 'Respondente'} apresenta destaque em <strong>${strengths.map(x => x.label).join(' e ')}</strong> e precisa fortalecer principalmente <strong>${needs.map(x => x.label).join(' e ')}</strong>.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-grid-middle">
+          <div class="card">
+            <div class="card-title">Teste de Aptidão</div>
+            <div class="card-subtitle">Áreas com maior inclinação prática</div>
+            <div class="info-box" style="margin-top:16px;">
+              <div style="font-weight:bold; margin-bottom:8px;">Resultado principal</div>
+              <div>Combinação mais forte: <strong>${aptitudeSummary}</strong>.</div>
+            </div>
+            <div style="width:100%; height:320px; margin-top:20px;"><canvas id="aptitudeResultChart"></canvas></div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Perfil de Personalidade</div>
+            <div class="card-subtitle">Leitura comportamental com base nos fatores avaliados</div>
+            <div class="info-box" style="margin-top:16px;">
+              <div style="font-weight:bold; margin-bottom:8px;">Perfil predominante</div>
+              <div>Seu perfil atual sugere <strong>${personalitySummary}</strong>.</div>
+              <div style="margin-top:10px;"><strong>Personalidade majoritária:</strong> ${majorPersonality}.</div>
+              <div><strong>Perfil secundário:</strong> ${secondaryPersonality}.</div>
+            </div>
+            <div style="width:100%; height:320px; margin-top:20px;"><canvas id="personalityResultChart"></canvas></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Plano de ação sugerido</div>
+          <div class="card-subtitle">Próximos passos práticos com base nas áreas mais baixas</div>
+          <div class="action-grid">
+            ${advice.map((item, idx) => `<div class="action-box"><div style="font-weight:bold; margin-bottom:8px;">Ação ${idx + 1}</div><div>${item}</div></div>`).join('')}
+          </div>
+        </div>
+      `;
+
+            buildRadarChart('wheelResultChart', wheelData.map(x => x.label), wheelData.map(x => x.score), 'wheelResultChartInstance');
+            buildBarChart('aptitudeResultChart', aptitudeData.map(x => x.label), aptitudeData.map(x => x.score), 'aptitudeResultChartInstance');
+            buildBarChart('personalityResultChart', personalityData.map(x => x.label), personalityData.map(x => x.score), 'personalityResultChartInstance');
+        }
+
+        function renderProfileFields() {
+            document.getElementById('name').value = state.profile.name || '';
+            document.getElementById('email').value = state.profile.email || '';
+            document.getElementById('notes').value = state.profile.notes || '';
+        }
+
+        function renderAll() {
+            renderProfileFields();
+            renderQuestionSection('wheelQuestions', wheelAreas, state.wheelAnswers, false);
+            renderQuestionSection('aptitudeQuestions', aptitudeAreas, state.aptitudeAnswers, false);
+            renderQuestionSection('personalityQuestions', personalityAreas, state.personalityAnswers, true);
+            renderProgress();
+            renderSummaryList();
+            renderMiniChart();
+            renderResultSection();
+        }
+
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tab));
+            document.getElementById('section-formulario').classList.toggle('active', tab === 'formulario');
+            document.getElementById('section-resultado').classList.toggle('active', tab === 'resultado');
+        }
+
+        function exportReport() {
+            const wheelData = getWheelData();
+            const aptitudeData = getAptitudeData();
+            const personalityData = getPersonalityData();
+            const strengths = getTopTwo(wheelData);
+            const needs = getBottomTwo(wheelData);
+            const text = `RELATÓRIO DE AVALIAÇÃO INTEGRAL\n\nNome: ${state.profile.name || '-'}\nEmail: ${state.profile.email || '-'}\nGerado em: ${new Date().toLocaleString('pt-BR')}\n\nRODA DA VIDA\n${wheelData.map(x => `- ${x.label}: ${x.score}`).join('\n')}\n\nAPTIDÕES\n${aptitudeData.map(x => `- ${x.label}: ${x.score}`).join('\n')}\n\nPERSONALIDADE
+Maioritária: ${getTopTwo(personalityData)[0]?.label || '-'}
+Secundária: ${getTopTwo(personalityData)[1]?.label || '-'}
+${personalityData.map(x => `- ${x.label}: ${x.score}`).join('
+')}\n\nPONTOS FORTES\n${strengths.map(x => `- ${x.label}: ${x.score}`).join('\n')}\n\nPONTOS DE ATENÇÃO\n${needs.map(x => `- ${x.label}: ${x.score}`).join('\n')}\n\nOBSERVAÇÕES\n${state.profile.notes || ' - '}\n`;
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'relatorio-avaliacao-integral.txt';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function resetAll() {
+            state.profile = { name: '', email: '', notes: '' };
+            state.wheelAnswers = {};
+            state.aptitudeAnswers = {};
+            state.personalityAnswers = {};
+            state.finished = false;
+            localStorage.removeItem('avaliacao-integral-html-v1');
+            renderAll();
+            switchTab('formulario');
+        }
+
+        function bindEvents() {
+            document.getElementById('name').addEventListener('input', e => { state.profile.name = e.target.value; saveState(); });
+            document.getElementById('email').addEventListener('input', e => { state.profile.email = e.target.value; saveState(); });
+            document.getElementById('notes').addEventListener('input', e => { state.profile.notes = e.target.value; saveState(); });
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+            });
+
+            document.getElementById('viewResultBtn').addEventListener('click', () => {
+                state.finished = true;
+                saveState();
+                renderResultSection();
+                switchTab('resultado');
+            });
+
+            document.getElementById('exportBtn').addEventListener('click', exportReport);
+            document.getElementById('resetBtn').addEventListener('click', resetAll);
+        }
+
+        loadState();
+        bindEvents();
+        renderAll();
+        if (state.finished) switchTab('resultado');
+    </script>
+</body>
+
+</html>
